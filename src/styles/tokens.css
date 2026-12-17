@@ -16,63 +16,78 @@
        npm run sync:brand
    to copy it into the learn repo. Never edit the copy.
 
-   The design is deliberately plain: white or near-black ground,
-   one typeface, hairline rules, no decoration. All the colour in
-   the brand comes from the logo. Orange appears only to mark one
-   thing at a time, never as surface or structure.
+   The look is a "Konjam notebook": cream paper, ink text, teal
+   headings and links, and the mascot. Every colour comes from the
+   logo and the channel banner. Konjam means "a little", so the
+   brand idea is learning a little at a time.
+
+   Orange still marks ONE thing at a time: the next step. Green
+   only means done. Teal is structure: headings and links.
+   Graph paper (--grid) is for learning spaces only: the home
+   hero, the lab, worksheets.
    ============================================================ */
 
 :root {
   /* --- surfaces, light --- */
-  --bg: #ffffff;
+  --bg: #fbf6ec; /* paper, from the banner cream */
   --surface: #ffffff;
-  --sunken: #f7f7f7;
+  --sunken: #f4ecdc;
+  --grid: #e9e0cd; /* graph-paper lines */
 
   /* --- text, light --- */
-  --ink: #0a0a0a;
-  --muted: #6a6a6a;
+  --ink: #1d2b2a;
+  --muted: #5b6866; /* 5.4:1 on paper, 4.9:1 on sunken */
 
   /* --- rules, light --- */
-  --line: #e4e4e4;
-  --line-soft: #f0f0f0;
+  --line: #e4d9c3;
+  --line-soft: #efe6d3;
+
+  /* --- brand teal, from the wordmark ---
+     Headings and links. 7.0:1 on paper. */
+  --brand: #0e5e5a;
 
   /* --- the one accent, light ---
-     Chosen for contrast, not taste: 4.84:1 on white, which clears WCAG AA
-     for normal text, and the same the other way for white text on an
-     accent fill like the NEW tag. The brighter #d4610a managed only
-     3.81:1 and failed both. Dark mode is 8.40:1 and needs no change. */
-  --accent: #b85508;
+     --accent is for orange TEXT and small marks: 5.3:1 on paper,
+     5.7:1 on white. The old #b85508 dropped to 4.49:1 on paper and
+     failed AA. --accent-fill is the bright flame orange from the
+     mascot, for a fill or a ring around the one next step, never
+     for text. */
+  --accent: #a84c06;
+  --accent-fill: #ff8a00;
+  --accent-wash: #fff1df;
 
-  /* Buttons and other solid fills are ink, not colour. Monochrome
-     reads calmer and lets the logo be the only bright thing. */
-  --solid: #0a0a0a;
-  --on-solid: #ffffff;
+  /* Buttons and other solid fills are ink, not colour. */
+  --solid: #1d2b2a;
+  --on-solid: #fbf6ec;
 
-  /* --- semantic, used rarely --- */
-  --ok: #3f7d20;
+  /* --- semantic --- */
+  --ok: #2e7a1f; /* done, from the beard green */
   --stop: #b3261e;
 
-  /* --- type --- */
+  /* --- type ---
+     Headings use Anek Tamil in BOTH scripts, so an English and a
+     Tamil heading look like one family. Body stays Inter. */
   --font-ui: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-tamil: "Anek Tamil", "Noto Sans Tamil", "Latha", sans-serif;
+  --font-head: "Anek Tamil", Inter, "Noto Sans Tamil", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* --- scale --- */
   --step--1: 0.8125rem;
   --step-0: 1rem;
   --step-1: clamp(1.0625rem, 1.03rem + 0.18vw, 1.15rem);
-  --step-2: clamp(1.25rem, 1.15rem + 0.5vw, 1.6rem);
-  --step-3: clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
-  --step-4: clamp(1.9rem, 1.55rem + 1.75vw, 2.9rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.7vw, 1.9rem);
+  --step-3: clamp(1.6rem, 1.35rem + 1.2vw, 2.3rem);
+  --step-4: clamp(2.2rem, 1.6rem + 2.8vw, 3.9rem);
 
   /* --- space --- */
   --gutter: max(1.25rem, env(safe-area-inset-left, 0px));
   --gutter-r: max(1.25rem, env(safe-area-inset-right, 0px));
   --measure: 68ch;
   --wrap: 60rem;
-  --wrap-wide: 70rem;
-  --radius: 6px;
-  --radius-sm: 4px;
+  --wrap-wide: 72rem;
+  --radius: 12px;
+  --radius-sm: 8px;
 
   color-scheme: light;
 }
@@ -84,20 +99,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a0a0a;
-    --surface: #101010;
-    --sunken: #171717;
+    --bg: #0f1f1e; /* teal night, not black */
+    --surface: #142826;
+    --sunken: #193230;
+    --grid: #1c3331;
 
-    --ink: #fafafa;
-    --muted: #9a9a9a;
+    --ink: #f3ede0;
+    --muted: #a9b8b5;
 
-    --line: #262626;
-    --line-soft: #1b1b1b;
+    --line: #2a403d;
+    --line-soft: #1f3533;
 
-    --accent: #ff8a1f;
+    --brand: #7fd1c7;
 
-    --solid: #fafafa;
-    --on-solid: #0a0a0a;
+    --accent: #ff9a2e;
+    --accent-fill: #ff9a2e;
+    --accent-wash: #2b2a1c;
+
+    --solid: #f3ede0;
+    --on-solid: #0f1f1e;
 
     --ok: #8bcf4a;
     --stop: #ff6f61;
@@ -107,20 +127,25 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --surface: #101010;
-  --sunken: #171717;
+  --bg: #0f1f1e; /* teal night, not black */
+  --surface: #142826;
+  --sunken: #193230;
+  --grid: #1c3331;
 
-  --ink: #fafafa;
-  --muted: #9a9a9a;
+  --ink: #f3ede0;
+  --muted: #a9b8b5;
 
-  --line: #262626;
-  --line-soft: #1b1b1b;
+  --line: #2a403d;
+  --line-soft: #1f3533;
 
-  --accent: #ff8a1f;
+  --brand: #7fd1c7;
 
-  --solid: #fafafa;
-  --on-solid: #0a0a0a;
+  --accent: #ff9a2e;
+  --accent-fill: #ff9a2e;
+  --accent-wash: #2b2a1c;
+
+  --solid: #f3ede0;
+  --on-solid: #0f1f1e;
 
   --ok: #8bcf4a;
   --stop: #ff6f61;
@@ -131,22 +156,22 @@
 /* ============================================================
    Treatments
    ------------------------------------------------------------
-   One typeface, one palette. A treatment changes only how big
-   and how wide things are, never the family or the casing, so
-   the two sites read as one quiet thing.
+   One palette. A treatment changes only how big and how wide
+   things are, never the family or the casing, so the two sites
+   read as one thing.
    ============================================================ */
 
 :root[data-treatment="front"] {
-  --h-weight: 650;
-  --h-tracking: -0.025em;
-  --h-leading: 1.1;
+  --h-weight: 800;
+  --h-tracking: -0.01em;
+  --h-leading: 1.08;
   --band-space: clamp(2.75rem, 6vw, 4.5rem);
 }
 
 :root[data-treatment="read"] {
   --wrap: 44rem;
-  --h-weight: 600;
-  --h-tracking: -0.018em;
+  --h-weight: 700;
+  --h-tracking: 0;
   --h-leading: 1.25;
   --band-space: clamp(2.25rem, 4vw, 3.25rem);
 }

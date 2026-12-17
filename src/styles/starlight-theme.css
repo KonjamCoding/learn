@@ -30,23 +30,23 @@
   --sl-color-black: var(--bg);
 
   /* --- accents --- */
-  --sl-color-accent-low: color-mix(in srgb, var(--accent) 22%, var(--bg));
-  --sl-color-accent: var(--accent);
-  --sl-color-accent-high: color-mix(in srgb, var(--accent) 65%, var(--ink));
+  --sl-color-accent-low: color-mix(in srgb, var(--brand) 18%, var(--bg));
+  --sl-color-accent: var(--brand);
+  --sl-color-accent-high: color-mix(in srgb, var(--brand) 65%, var(--ink));
 
   /* --- surfaces --- */
   --sl-color-bg: var(--bg);
   --sl-color-bg-nav: var(--surface);
   --sl-color-bg-sidebar: var(--bg);
   --sl-color-bg-inline-code: var(--sunken);
-  --sl-color-bg-accent: var(--accent);
+  --sl-color-bg-accent: var(--brand);
 
   --sl-color-hairline: var(--line);
   --sl-color-hairline-light: var(--line-soft);
   --sl-color-hairline-shade: var(--line);
 
   --sl-color-text: var(--ink);
-  --sl-color-text-accent: var(--accent);
+  --sl-color-text-accent: var(--brand);
   --sl-color-text-invert: var(--on-solid);
 
   /* --- type --- */
@@ -58,10 +58,10 @@
   /* Starlight builds its asides, badges and callouts out of named hues.
      Remapping the hues here is better than restyling each component: every
      one of them picks up the brand, including any added in a later version.
-     note -> teal, tip -> lime, caution -> flame, danger -> stop. */
-  --sl-color-blue: var(--accent);
-  --sl-color-blue-low: color-mix(in srgb, var(--accent) 14%, var(--bg));
-  --sl-color-blue-high: color-mix(in srgb, var(--accent) 72%, var(--ink));
+     note -> brand teal, tip -> lime, caution -> flame, danger -> stop. */
+  --sl-color-blue: var(--brand);
+  --sl-color-blue-low: color-mix(in srgb, var(--brand) 14%, var(--bg));
+  --sl-color-blue-high: color-mix(in srgb, var(--brand) 72%, var(--ink));
 
   --sl-color-purple: var(--ok);
   --sl-color-purple-low: color-mix(in srgb, var(--ok) 13%, var(--bg));
@@ -90,7 +90,7 @@
 
 /* Headings pick up the treatment tokens rather than Starlight's defaults. */
 .sl-markdown-content :is(h1, h2, h3, h4) {
-  font-family: var(--font-ui);
+  font-family: var(--font-head);
   font-weight: var(--h-weight);
   letter-spacing: var(--h-tracking);
   line-height: var(--h-leading);
@@ -99,7 +99,7 @@
 
 /* Starlight's own page title. */
 .content-panel h1 {
-  font-family: var(--font-ui);
+  font-family: var(--font-head);
   font-weight: 650;
   letter-spacing: -0.025em;
 }
@@ -136,7 +136,7 @@
 
 .tested .watch {
   margin-left: auto;
-  color: var(--accent);
+  color: var(--brand);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -200,7 +200,7 @@
 }
 
 .tracks a:hover {
-  border-color: var(--accent);
+  border-color: var(--ink);
 }
 
 .tracks .label {
@@ -233,28 +233,28 @@
   opacity: 0.72;
 }
 
-/* ---------- quieting Starlight's accent ----------
-   Starlight paints the site title, every link and the active sidebar
-   item in the accent. At brand strength that is a lot of orange for a
-   design whose whole point is restraint. Orange marks one thing at a
-   time here: the current page, and nothing else. */
+/* ---------- brand colours on Starlight ----------
+   Teal (--brand) carries the brand: site title, links, the current
+   page. Orange marks one thing at a time: the current page's edge in
+   the sidebar, and nothing else. Same rules as konjamcoding.me. */
 
 .site-title,
 a.site-title {
-  color: var(--ink);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  color: var(--brand);
+  font-family: var(--font-head);
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
-/* Links read as ink with a quiet rule under them, as on konjamcoding.me. */
+/* Links are teal with a soft underline, as on konjamcoding.me. */
 .sl-markdown-content a:not(:where(.not-content *)) {
-  color: var(--ink);
-  text-decoration-color: var(--line);
+  color: var(--brand);
+  text-decoration-color: color-mix(in srgb, var(--brand) 40%, transparent);
   text-underline-offset: 0.22em;
 }
 
 .sl-markdown-content a:not(:where(.not-content *)):hover {
-  color: var(--accent);
+  color: var(--brand);
   text-decoration-color: currentColor;
 }
 
@@ -264,11 +264,11 @@ a.site-title {
   background: var(--sunken);
   color: var(--ink);
   font-weight: 600;
-  box-shadow: inset 2px 0 0 var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent-fill);
 }
 
-/* On-this-page: mark the active heading with the accent, leave the rest grey. */
+/* On-this-page: mark the active heading in teal, leave the rest grey. */
 starlight-toc a[aria-current="true"] {
-  color: var(--accent);
+  color: var(--brand);
   font-weight: 600;
 }
