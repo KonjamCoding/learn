@@ -97,6 +97,11 @@
   text-wrap: balance;
 }
 
+/* Section headings are teal, as on konjamcoding.me. */
+.sl-markdown-content h2 {
+  color: var(--brand);
+}
+
 /* Starlight's own page title. */
 .content-panel h1 {
   font-family: var(--font-head);
@@ -153,21 +158,22 @@
 }
 
 /* ---------- landing page ----------
-   Starlight renders the splash hero itself from the `hero:` frontmatter,
-   as .hero with .tagline and .actions inside. An earlier version of this
-   file styled a hand-written .front-hero block that was later replaced by
-   that frontmatter, so every rule here matched nothing and the Tamil
-   wordmark under the headline rendered unstyled. These target what
-   Starlight actually emits. */
+   The hero itself is src/components/Hero.astro. What follows is the rest
+   of the page. */
 
-.hero h1 {
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+.belong {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-fill);
+  border-radius: var(--radius);
 }
 
-.hero .tagline {
-  color: var(--muted);
+.sl-markdown-content .belong strong {
+  color: var(--ink);
 }
 
 /* ---------- track cards on the landing page ---------- */
@@ -271,4 +277,11 @@ a.site-title {
 starlight-toc a[aria-current="true"] {
   color: var(--brand);
   font-weight: 600;
+}
+
+/* The hero's graph paper is drawn 100vw wide; on systems with a visible
+   scrollbar that is a few pixels wider than the page. Clip it rather than
+   let the whole page scroll sideways. */
+body {
+  overflow-x: clip;
 }

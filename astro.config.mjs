@@ -36,25 +36,12 @@ const social = [
 ];
 
 /**
- * The brand faces. One sans for Latin, Anek Tamil for Tamil, mono for code
- * and measured values. Nothing else: the design carries no display face.
+ * The brand faces are self-hosted from @fontsource, the same as on
+ * konjamcoding.me, so no page asks Google for fonts. They load through
+ * customCss below. Only the touch icon needs a head tag.
  */
-const fonts = [
-  { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
-  {
-    tag: "link",
-    attrs: { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: true },
-  },
-  {
-    tag: "link",
-    attrs: {
-      rel: "stylesheet",
-      href:
-        "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700" +
-        "&family=Anek+Tamil:wght@500;700;800" +
-        "&family=IBM+Plex+Mono:wght@400;500&display=swap",
-    },
-  },
+const icons = [
+  { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
 ];
 
 export default defineConfig({
@@ -63,12 +50,24 @@ export default defineConfig({
     starlight({
       title: "Konjam Coding",
       description:
-        "Written robotics tutorials from Konjam Coding. ROS 2, MuJoCo and Python, with the exact commands and the versions they were tested against.",
+        "Written lessons from Konjam Coding. ROS 2, MuJoCo and Python, with the exact commands and the versions they were tested against.",
 
       logo: { src: "./src/assets/logo.png", alt: "" },
       favicon: "/favicon.png",
 
-      customCss: ["./src/styles/tokens.css", "./src/styles/starlight-theme.css"],
+      customCss: [
+        "@fontsource/inter/400.css",
+        "@fontsource/inter/500.css",
+        "@fontsource/inter/600.css",
+        "@fontsource/inter/700.css",
+        "@fontsource/anek-tamil/500.css",
+        "@fontsource/anek-tamil/700.css",
+        "@fontsource/anek-tamil/800.css",
+        "@fontsource/ibm-plex-mono/400.css",
+        "@fontsource/ibm-plex-mono/500.css",
+        "./src/styles/tokens.css",
+        "./src/styles/starlight-theme.css",
+      ],
 
       social: [
         { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@konjamcoding" },
@@ -86,7 +85,7 @@ export default defineConfig({
       // which otherwise wins on route priority.
       disable404Route: true,
 
-      head: [...fonts, ...social, ...umami],
+      head: [...icons, ...social, ...umami],
 
       // English sits at the root so URLs stay clean. When a human translator
       // is paid to do Tamil, add `ta: { label: "தமிழ்", lang: "ta" }` here and
@@ -97,11 +96,17 @@ export default defineConfig({
       },
 
       components: {
+        // The landing hero, laid out like the konjamcoding.me home hero:
+        // Tamil line, headline, mascot, graph paper.
+        Hero: "./src/components/Hero.astro",
+        // A light/dark button like the one on konjamcoding.me, in place of
+        // Starlight's three-way select.
+        ThemeSelect: "./src/components/ThemeToggle.astro",
         // Adds the comment box under the usual pagination.
         Footer: "./src/components/Footer.astro",
         // Adds the "tested on" strip and the video link under the title.
         PageTitle: "./src/components/PageTitle.astro",
-        // Adds a way back to konjamcoding.me; without it this site is a dead end.
+        // The main site links (Home, Videos, Projects, About), so both sites share one menu.
         SocialIcons: "./src/components/SocialIcons.astro",
       },
 

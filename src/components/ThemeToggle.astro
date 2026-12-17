@@ -1,0 +1,108 @@
+---
+/**
+ * One light/dark button, the same as on konjamcoding.me, in place of
+ * Starlight's Dark / Light / Auto select.
+ *
+ * It keeps Starlight's storage key and values, so Starlight's own
+ * ThemeProvider (which runs early in <head> to avoid a flash) still picks
+ * the right theme on the next page. Nothing stored means "follow the
+ * system", and the button only stores a choice once someone presses it.
+ */
+---
+
+<kc-theme-toggle>
+  <button class="kc-pill" type="button" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <g class="kc-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+        ></path>
+      </g>
+      <path
+        class="kc-moon"
+        fill="currentColor"
+        d="M20 14.5A8.5 8.5 0 0 1 9.5 4a0.6 0.6 0 0 0-.8-.7 9.5 9.5 0 1 0 12 12 .6.6 0 0 0-.7-.8Z"
+      ></path>
+    </svg>
+  </button>
+</kc-theme-toggle>
+
+<script>
+  const storageKey = "starlight-theme";
+  const systemLight = matchMedia("(prefers-color-scheme: light)");
+
+  const stored = () => {
+    try {
+      const v = localStorage.getItem(storageKey);
+      return v === "light" || v === "dark" ? v : "";
+    } catch {
+      return "";
+    }
+  };
+
+  const apply = (theme: string) => {
+    document.documentElement.dataset.theme = theme;
+  };
+
+  // With no saved choice, follow the system if it changes mid-visit.
+  systemLight.addEventListener("change", () => {
+    if (!stored()) apply(systemLight.matches ? "light" : "dark");
+  });
+
+  class KcThemeToggle extends HTMLElement {
+    connectedCallback() {
+      this.querySelector("button")?.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        apply(next);
+        try {
+          localStorage.setItem(storageKey, next);
+        } catch {
+          /* private mode: the choice lasts for this page only */
+        }
+      });
+    }
+  }
+
+  if (!customElements.get("kc-theme-toggle")) {
+    customElements.define("kc-theme-toggle", KcThemeToggle);
+  }
+</script>
+
+<style>
+  kc-theme-toggle {
+    display: inline-flex;
+  }
+
+  .kc-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .kc-pill:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* One icon per theme. Starlight always sets data-theme before paint. */
+  .kc-moon {
+    display: none;
+  }
+
+  :global(html[data-theme="dark"]) .kc-sun {
+    display: none;
+  }
+
+  :global(html[data-theme="dark"]) .kc-moon {
+    display: block;
+  }
+</style>

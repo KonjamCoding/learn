@@ -1,6 +1,7 @@
 ---
 /**
- * Starlight's footer, plus a comment box on tutorial pages.
+ * Starlight's footer, plus the same licence line as konjamcoding.me and a
+ * comment box on lesson pages.
  *
  * The landing page uses the "splash" template and has no pagination or
  * comments, so it keeps the stock footer.
@@ -14,7 +15,7 @@ const isSplash = Astro.locals.starlightRoute?.entry?.data?.template === "splash"
 <Default><slot /></Default>
 
 <p class="kc-licence">
-  Free to learn and teach from. Commercial use needs permission.
+  © {new Date().getFullYear()} Konjam Coding · Free to learn and teach from. Commercial use needs permission.
   <a href="https://konjamcoding.me/licence" rel="license">Licence</a>
 </p>
 

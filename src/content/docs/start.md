@@ -1,6 +1,6 @@
 ---
 title: What this is
-description: How the written tutorials relate to the Konjam Coding videos, which languages are used where, and how to send a correction.
+description: How the written lessons relate to the Konjam Coding videos, which languages are used where, and how to send a correction.
 sidebar:
   order: 1
 ---
@@ -14,7 +14,7 @@ A video is good at showing you that something is possible and what it looks like
 works. It is bad at being a reference. Nobody wants to scrub back through eighteen minutes
 to find one `apt install` line.
 
-So each tutorial here is the same material as its video, written out: the commands, the
+So each lesson here is the same material as its video, written out: the commands, the
 files, the output you should expect, and the errors you will probably hit. Watch the video
 once, then keep the page open while you work.
 
@@ -30,14 +30,14 @@ linked to each other where both exist.
 | Code, commands, errors | English |
 | About and contact on the main site | Tamil and English |
 
-The written tutorials are in English for now. A wrong technical translation is worse than
+The written lessons are in English for now. A wrong technical translation is worse than
 no translation, and translating "transform tree" or "quality of service profile" badly
 makes a hard subject harder. When there is money to pay a real translator, these pages get
 a proper Tamil version. Machine translation is not going to be used for them.
 
 ## Versions
 
-Every tutorial says what it was last tested against, right under the title. ROS 2
+Every lesson says what it was last tested against, right under the title. ROS 2
 especially moves: a command that worked on Humble can be renamed or removed by the next
 distro.
 

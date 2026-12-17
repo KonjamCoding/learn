@@ -28,9 +28,9 @@ Three, and they are not negotiable.
    channel on purpose. Do not add real names, personal email addresses, personal domains,
    workplaces or photos, to pages, commit messages or issues. If you want credit for a
    contribution, your GitHub handle is credit.
-2. **No politics, religion or caste.** Not in tutorials, not in comments, not in issues.
+2. **No politics, religion or caste.** Not in lessons, not in comments, not in issues.
    There is nothing to debate on this one.
-3. **Do not machine-translate tutorials into Tamil.** A wrong technical translation is
+3. **Do not machine-translate lessons into Tamil.** A wrong technical translation is
    worse than no translation. Tamil pages are waiting for a paid human translator. If that
    is work you can do, say so in an issue.
 
@@ -39,7 +39,7 @@ Three, and they are not negotiable.
 By sending a change, you agree that it is published under this repo's
 [LICENSE](LICENSE): CC BY-NC 4.0 for writing, PolyForm Noncommercial 1.0.0 for code.
 
-## Writing a new tutorial
+## Writing a new lesson
 
 If you want to write a whole page, open an issue first so two people do not write the same
 thing.
@@ -50,7 +50,7 @@ What a good page here looks like:
   real output, including the ugly parts.
 - **Say what you tested on**, in the `testedOn` frontmatter. ROS renames things between
   distros and a page without a version is a trap.
-- **Show the errors.** The "When it does not work" section at the bottom of a tutorial is
+- **Show the errors.** The "When it does not work" section at the bottom of a lesson is
   often the most valuable part, because it is what someone actually searches for at 1am.
 - **English, plainly.** Short sentences. The reader may be reading their second or third
   language, and they are also debugging. Do not make them do both.
@@ -83,7 +83,7 @@ rather than a broken widget.
    PUBLIC_GISCUS_CATEGORY_ID  DIC_kwDO…
    ```
 
-6. Redeploy. The comment box appears on every tutorial page.
+6. Redeploy. The comment box appears on every lesson page.
 
 These four values are not secrets; they appear in the page source of every giscus site.
 They live in env vars only so the box stays switched off until the repo is actually ready.

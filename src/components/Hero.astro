@@ -1,0 +1,189 @@
+---
+/**
+ * The landing hero, laid out like the home hero on konjamcoding.me: the
+ * Tamil line on top, the headline with one orange word, the buttons, and
+ * the mascot on graph paper. Starlight's own hero is centred and has no
+ * place for the Tamil line, so it is replaced rather than restyled.
+ *
+ * Everything still comes from the page's `hero:` frontmatter, so the
+ * words live in index.mdx and nothing here needs editing to change them.
+ */
+// Starlight's skip link and page title use this id. It is not exported,
+// so it is written out here.
+const PAGE_TITLE_ID = "_top";
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+---
+
+<div class="kc-hero not-content">
+  <div class="kc-hero-text">
+    <p class="kc-ta" lang="ta">கொஞ்சம் கொஞ்சமா கத்துக்கலாம்</p>
+    <h1 id={PAGE_TITLE_ID} data-page-title set:html={title} />
+    {tagline && <p class="kc-lede" set:html={tagline} />}
+    {
+      actions.length > 0 && (
+        <div class="kc-actions">
+          {actions.map(({ link, text, variant }) => {
+            const external = /^https?:\/\//.test(link);
+            return (
+              <a
+                class:list={["kc-btn", variant === "primary" ? "kc-btn-primary" : "kc-btn-ghost"]}
+                href={link}
+                rel={external ? "noopener" : undefined}
+              >
+                {text}
+              </a>
+            );
+          })}
+        </div>
+      )
+    }
+  </div>
+  <div class="kc-hero-art">
+    <img
+      class="kc-mascot"
+      src="/mascot.webp"
+      width="640"
+      height="640"
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+</div>
+
+<style>
+  /* Graph paper behind the hero, edge to edge, as on the main site. The
+     content column is narrower than the window, so the paper is drawn on
+     a pseudo-element that spans the full width behind it. */
+  .kc-hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem 3rem;
+    padding-block: clamp(2.5rem, 7vw, 4.5rem);
+    margin-bottom: 1rem;
+    isolation: isolate;
+  }
+
+  .kc-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(-1 * var(--sl-content-pad-y, 2rem));
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kc-hero-text {
+    flex: 1 1 26rem;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .kc-ta {
+    margin: 0;
+    font-family: var(--font-tamil);
+    font-weight: 700;
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+    color: var(--brand);
+  }
+
+  .kc-hero h1 {
+    margin: 0;
+    max-width: 15ch;
+    font-family: var(--font-head);
+    font-size: var(--step-4);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .kc-hero h1 :global(.mark) {
+    color: var(--accent);
+  }
+
+  .kc-lede {
+    margin: 0;
+    max-width: 36rem;
+    font-size: var(--step-1);
+    color: color-mix(in srgb, var(--ink) 80%, var(--muted));
+  }
+
+  .kc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+  }
+
+  .kc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.1rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .kc-btn-primary {
+    background: var(--solid);
+    border-color: var(--solid);
+    color: var(--on-solid);
+  }
+
+  .kc-btn-primary:hover {
+    color: var(--on-solid);
+    opacity: 0.86;
+  }
+
+  .kc-btn-ghost {
+    background: var(--surface);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .kc-btn-ghost:hover {
+    color: var(--ink);
+    background: var(--sunken);
+  }
+
+  .kc-hero-art {
+    flex: 1 1 16rem;
+    display: grid;
+    justify-items: center;
+  }
+
+  .kc-mascot {
+    width: min(18rem, 60vw);
+    height: auto;
+  }
+
+  /* On a phone the mascot sits under the buttons, kept small so the
+     tracks are not pushed a whole screen down. */
+  @media (max-width: 40rem) {
+    .kc-hero {
+      gap: 1.25rem;
+    }
+
+    .kc-mascot {
+      width: min(12rem, 50vw);
+    }
+  }
+</style>

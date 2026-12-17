@@ -1,6 +1,6 @@
 # learn
 
-Written robotics tutorials from **Konjam Coding**, served at
+Written robotics lessons from **Konjam Coding**, served at
 [learn.konjamcoding.me](https://learn.konjamcoding.me).
 
 The videos are on [YouTube](https://www.youtube.com/@konjamcoding), spoken in Tamil. These
@@ -23,7 +23,7 @@ npm run dev
 npm run build && npm run preview
 ```
 
-## Writing a tutorial
+## Writing a lesson
 
 One Markdown file in `src/content/docs/`. The sidebar group comes from the folder.
 
@@ -40,7 +40,7 @@ youtube: dQw4w9WgXcQ
 
 `testedOn` and `youtube` are specific to this site: they render the strip under the title
 that says what the page was verified against and links the matching episode. Both are
-optional, and `testedOn` matters more than it looks. A ROS tutorial goes stale quietly,
+optional, and `testedOn` matters more than it looks. A ROS lesson goes stale quietly,
 and saying so out loud is the difference between a reader debugging their own setup and a
 reader knowing the page is simply old.
 
