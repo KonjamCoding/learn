@@ -1,54 +1,64 @@
-Konjam Coding tutorials — licensing
-===================================
+Konjam Coding tutorials: licensing
+==================================
+
+Everything here is free for students, teachers and researchers to learn
+from, teach with and build on. Commercial use needs permission first.
 
 This repository holds two different kinds of thing, under two licences.
+Both allow personal, study and research use, and use by schools, colleges
+and charities. Neither allows commercial use.
+
 
 1. THE WRITING
 --------------
 
-The tutorial text, headings, explanations and diagrams — everything in
-`src/content/` that is not a code sample — is licensed under
+The tutorial text, headings, explanations, pictures and diagrams (everything
+in `src/content/` that is not a code sample) is licensed under
 
-    Creative Commons Attribution-ShareAlike 4.0 International
-    (CC BY-SA 4.0)
-    https://creativecommons.org/licenses/by-sa/4.0/
+    Creative Commons Attribution-NonCommercial 4.0 International
+    (CC BY-NC 4.0)
+    https://creativecommons.org/licenses/by-nc/4.0/legalcode
 
-You may copy, translate, adapt and republish it, including commercially, as
-long as you credit Konjam Coding with a link, and share your version under the
-same licence.
+You may copy, share, translate and adapt it for non-commercial purposes, as
+long as you credit Konjam Coding with a link to https://konjamcoding.me and
+say if you changed it.
 
-Translating a tutorial into Tamil or any other language is explicitly welcome
-under this licence. Please credit and link back, and please have a human do it.
+Translating a tutorial into Tamil or any other language for learners is
+welcome. Please credit and link back, and please have a human do it.
+
 
 2. THE CODE
 -----------
 
 Every code sample inside a tutorial, and the source of the site itself
-(everything outside `src/content/`), is licensed under the MIT licence below.
+(everything outside `src/content/`), is licensed under
 
-Copyright (c) 2026 Konjam Coding
+    PolyForm Noncommercial License 1.0.0
+    https://polyformproject.org/licenses/noncommercial/1.0.0/
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Required Notice: Copyright (c) 2026 Konjam Coding (https://konjamcoding.me)
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. COMMERCIAL USE
+-----------------
 
-3. THE LOGO AND NAME
+Commercial use means using this material to earn money: a paid course, paid
+coaching, training inside a company, a product you sell, and the like. It is
+not covered by either licence above. To ask for permission, write to Konjam
+Coding through the contact page: https://konjamcoding.me/contact
+
+
+4. EARLIER COPIES
+-----------------
+
+Until 17 December 2026 the writing was licensed under CC BY-SA 4.0 and the
+code under the MIT licence. Copies made before that date keep the licence
+they came with.
+
+
+5. THE LOGO AND NAME
 --------------------
 
 "Konjam Coding", the Konjam Coding wordmark and the logo mark are not covered
-by either licence above. Please do not use them to present your own work as
+by any licence above. Please do not use them to present your own work as
 coming from Konjam Coding.

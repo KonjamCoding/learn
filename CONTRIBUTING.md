@@ -34,6 +34,11 @@ Three, and they are not negotiable.
    worse than no translation. Tamil pages are waiting for a paid human translator. If that
    is work you can do, say so in an issue.
 
+## Licence of what you send
+
+By sending a change, you agree that it is published under this repo's
+[LICENSE](LICENSE): CC BY-NC 4.0 for writing, PolyForm Noncommercial 1.0.0 for code.
+
 ## Writing a new tutorial
 
 If you want to write a whole page, open an issue first so two people do not write the same

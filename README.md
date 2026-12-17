@@ -48,5 +48,9 @@ More on structure, the brand, comments and deployment: [docs/README.md](docs/REA
 
 ## Licence
 
-Writing is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Code samples
-are MIT. See [LICENSE](LICENSE).
+Free for students, teachers and researchers. Commercial use needs permission first.
+
+Writing is [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Code samples
+are [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/).
+For commercial use, ask through [konjamcoding.me/contact](https://konjamcoding.me/contact).
+See [LICENSE](LICENSE).

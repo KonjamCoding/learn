@@ -13,4 +13,17 @@ const isSplash = Astro.locals.starlightRoute?.entry?.data?.template === "splash"
 
 <Default><slot /></Default>
 
+<p class="kc-licence">
+  Free to learn and teach from. Commercial use needs permission.
+  <a href="https://konjamcoding.me/licence" rel="license">Licence</a>
+</p>
+
 {!isSplash && <Comments />}
+
+<style>
+  .kc-licence {
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+</style>
